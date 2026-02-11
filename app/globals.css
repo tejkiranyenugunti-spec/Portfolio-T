@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 250, 250, 250;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: #000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Content area: professional background from About to Footer */
+.content-area {
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #f1f5f9 25%,
+    #eef2ff 50%,
+    #f1f5f9 75%,
+    #f8fafc 100%
+  );
+  position: relative;
+}
+
+/* Section headings – recruiter-ready style */
+.section-heading {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+}
+
+/* Sections brighten on hover / touch */
+.section-brighten {
+  transition: box-shadow 0.35s ease, filter 0.35s ease, background-color 0.35s ease;
+}
+.section-brighten:hover,
+.section-brighten:focus-within,
+.section-brighten:active {
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.25), 0 0 100px rgba(147, 197, 253, 0.15);
+  filter: brightness(1.03);
+}
+.section-brighten.bg-white:hover,
+.section-brighten.bg-white:focus-within,
+.section-brighten.bg-white:active {
+  background-color: #fafbff;
+}
+.section-brighten.bg-gray-50:hover,
+.section-brighten.bg-gray-50:focus-within,
+.section-brighten.bg-gray-50:active {
+  background-color: #f8fafc;
+}
+
+/* Skills marquee – moving row, pauses when section is touched */
+.skills-marquee-track {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.skills-marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: skills-marquee 40s linear infinite;
+}
+.skills-marquee-inner.paused {
+  animation-play-state: paused;
+}
+@keyframes skills-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Category pills – star-like shine on hover/touch (like background stars) */
+.pill-shine {
+  transition: box-shadow 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+}
+.pill-shine:hover,
+.pill-shine:focus-visible,
+.pill-shine:active {
+  box-shadow:
+    0 0 12px rgba(255, 255, 255, 0.6),
+    0 0 24px rgba(255, 255, 255, 0.35),
+    0 0 36px rgba(147, 197, 253, 0.25);
+  filter: brightness(1.15);
+}
+.pill-shine:active {
+  box-shadow:
+    0 0 16px rgba(255, 255, 255, 0.8),
+    0 0 32px rgba(255, 255, 255, 0.4),
+    0 0 48px rgba(147, 197, 253, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Moving blob animation - blue shades */
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(40px, -60px) scale(1.15);
+  }
+  50% {
+    transform: translate(-30px, 30px) scale(0.95);
+  }
+  75% {
+    transform: translate(20px, 40px) scale(1.08);
+  }
+}
+
+.animate-blob {
+  animation: blob 8s ease-in-out infinite;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-3000 {
+  animation-delay: 3s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Warp / hyperspace background - black with radiating lines + stars */
+.warp-bg {
+  background: #000;
+}
+
+.warp-lines-svg {
+  opacity: 0.9;
+}
+
+/* Infinite rays: scale from center outward, linear loop = endless stream */
+.warp-rays-layer {
+  transform-origin: 50px 50px;
+  animation: warp-rays-infinite 2.5s linear infinite;
+}
+
+.warp-rays-1 {
+  animation-delay: 0s;
+}
+
+.warp-rays-2 {
+  animation-delay: 0.83s;
+}
+
+.warp-rays-3 {
+  animation-delay: 1.66s;
+}
+
+@keyframes warp-rays-infinite {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0.15;
+  }
+}
+
+.warp-star {
+  animation: warp-star-twinkle 3s ease-in-out infinite;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes warp-star-twinkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
