@@ -2,14 +2,13 @@
 
 import {
   SiPython,
-  SiOpenjdk,
   SiJavascript,
   SiTypescript,
   SiGo,
   SiCplusplus,
   SiReact,
   SiDjango,
-  SiAmazonwebservices,
+  SiAmazon,
   SiDocker,
   SiKubernetes,
   SiPostgresql,
@@ -28,11 +27,13 @@ import {
   SiApachekafka,
   SiPytorch,
 } from 'react-icons/si';
+
+import { FaJava, FaMicrosoft } from 'react-icons/fa';
 import { IconType } from 'react-icons';
 
 const skillIconMap: Record<string, IconType> = {
   python: SiPython,
-  java: SiOpenjdk,
+  java: FaJava,
   javascript: SiJavascript,
   typescript: SiTypescript,
   go: SiGo,
@@ -45,8 +46,9 @@ const skillIconMap: Record<string, IconType> = {
   springboot: SiSpringboot,
   'next.js': SiNextdotjs,
   nextjs: SiNextdotjs,
-  aws: SiAmazonwebservices,
-  amazonaws: SiAmazonwebservices,
+  aws: SiAmazon,
+  amazonaws: SiAmazon,
+  azure: FaMicrosoft,
   docker: SiDocker,
   kubernetes: SiKubernetes,
   postgresql: SiPostgresql,
@@ -73,8 +75,13 @@ const skillIconMap: Record<string, IconType> = {
 };
 
 export function getSkillIcon(skillName: string): IconType | null {
-  const key = skillName.toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
+  const key = skillName
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)/g, '')
+    .trim();
+
   if (skillIconMap[key]) return skillIconMap[key];
+
   const base = key.split(/[\s,/\-]+/)[0];
   return skillIconMap[base] || null;
 }
