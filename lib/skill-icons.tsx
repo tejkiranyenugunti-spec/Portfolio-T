@@ -2,15 +2,14 @@
 
 import {
   SiPython,
-  SiJava,
+  SiOpenjdk,
   SiJavascript,
   SiTypescript,
   SiGo,
   SiCplusplus,
   SiReact,
   SiDjango,
-  SiAmazonaws,
-  SiMicrosoftazure,
+  SiAmazonwebservices,
   SiDocker,
   SiKubernetes,
   SiPostgresql,
@@ -26,14 +25,14 @@ import {
   SiFastapi,
   SiSpringboot,
   SiNextdotjs,
-  SiKafka,
+  SiApachekafka,
   SiPytorch,
 } from 'react-icons/si';
 import { IconType } from 'react-icons';
 
 const skillIconMap: Record<string, IconType> = {
   python: SiPython,
-  java: SiJava,
+  java: SiOpenjdk,
   javascript: SiJavascript,
   typescript: SiTypescript,
   go: SiGo,
@@ -46,15 +45,14 @@ const skillIconMap: Record<string, IconType> = {
   springboot: SiSpringboot,
   'next.js': SiNextdotjs,
   nextjs: SiNextdotjs,
-  aws: SiAmazonaws,
-  amazonaws: SiAmazonaws,
-  azure: SiMicrosoftazure,
+  aws: SiAmazonwebservices,
+  amazonaws: SiAmazonwebservices,
   docker: SiDocker,
   kubernetes: SiKubernetes,
   postgresql: SiPostgresql,
   mongodb: SiMongodb,
   redis: SiRedis,
-  kafka: SiKafka,
+  kafka: SiApachekafka,
   tensorflow: SiTensorflow,
   pytorch: SiPytorch,
   numpy: SiNumpy,
@@ -72,7 +70,6 @@ const skillIconMap: Record<string, IconType> = {
   transformers: SiTensorflow,
   rag: SiTensorflow,
   'ci/cd': SiJenkins,
-  jenkins: SiJenkins,
 };
 
 export function getSkillIcon(skillName: string): IconType | null {

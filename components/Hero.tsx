@@ -3,20 +3,21 @@
 import Image from 'next/image';
 import { usePortfolio } from '@/contexts/PortfolioContext';
 import { motion } from 'framer-motion';
+import ChatWidget from './ChatWidget';
 
 export default function Hero() {
   const { portfolio } = usePortfolio();
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-20 px-4">
+    <section className="relative flex flex-col items-center justify-center pt-28 pb-10 px-4">
       <div className="relative z-10 max-w-4xl w-full flex flex-col items-center justify-center text-center">
-        {/* Profile pic - centered in the middle */}
+        {/* Profile pic */}
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.5, type: 'spring' }}
-          className="relative mb-8 flex justify-center"
+          className="relative mb-5 flex justify-center"
         >
-          <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 mx-auto rounded-full overflow-hidden ring-4 ring-white shadow-2xl bg-gradient-to-br from-blue-100 to-purple-100">
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full overflow-hidden ring-4 ring-white shadow-2xl bg-gradient-to-br from-blue-100 to-purple-100">
             <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-blue-500 rounded-full blur-2xl opacity-40 -z-10 scale-110" />
             <Image
               src={portfolio.personal.avatar}
@@ -24,7 +25,7 @@ export default function Hero() {
               fill
               className="object-cover object-top"
               priority
-              sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, 208px"
+              sizes="(max-width: 640px) 96px, 112px"
             />
           </div>
         </motion.div>
@@ -34,7 +35,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="text-4xl md:text-6xl font-bold mb-4"
+          className="text-3xl md:text-5xl font-bold mb-2"
         >
           Hey, I&apos;m {portfolio.personal.name} 👋
         </motion.h1>
@@ -43,10 +44,20 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-lg md:text-xl text-gray-300 mb-12"
+          className="text-base md:text-lg text-gray-300 mb-8"
         >
           {portfolio.personal.title}
         </motion.p>
+
+        {/* Chat */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="w-full"
+        >
+          <ChatWidget />
+        </motion.div>
       </div>
     </section>
   );

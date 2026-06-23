@@ -1,11 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { usePortfolio } from '@/contexts/PortfolioContext';
-import { fetchUserRepos, getGitHubUsername } from '@/lib/github';
 import type { Project } from '@/lib/portfolio-data';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, Loader2, Code } from 'lucide-react';
+import { Github, ExternalLink, Code } from 'lucide-react';
 import { getSkillIcon } from '@/lib/skill-icons';
 
 function ProjectCard({
@@ -22,10 +20,10 @@ function ProjectCard({
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
       whileHover={{ y: -5 }}
-      className="bg-white border-2 border-gray-200 rounded-xl p-6 shadow-md hover:shadow-xl transition-all"
+      className="bg-white border-2 border-gray-200 rounded-xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col"
     >
       <h3 className="text-xl font-semibold mb-3 text-gray-800">{project.title}</h3>
-      <p className="text-gray-600 mb-4 leading-relaxed">{project.description}</p>
+      <p className="text-gray-600 mb-4 leading-relaxed flex-1">{project.description}</p>
       {project.tech.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-4">
           {project.tech.map((tech, tIndex) => {
@@ -72,25 +70,7 @@ function ProjectCard({
 
 export default function ProjectsSection() {
   const { portfolio } = usePortfolio();
-  const [githubProjects, setGithubProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const username = getGitHubUsername(portfolio.social.github);
   const featuredProjects = portfolio.projects;
-
-  useEffect(() => {
-    if (!username) {
-      setLoading(false);
-      return;
-    }
-    fetchUserRepos(username)
-      .then(setGithubProjects)
-      .catch(() => setGithubProjects([]))
-      .finally(() => setLoading(false));
-  }, [username]);
-
-  const hasFeatured = featuredProjects.length > 0;
-  const hasGitHub = githubProjects.length > 0;
 
   return (
     <section id="projects" className="section-brighten py-20 px-4 bg-white/95 text-gray-900 backdrop-blur-sm">
@@ -105,47 +85,11 @@ export default function ProjectsSection() {
           Projects
         </motion.h2>
 
-        {hasFeatured && (
-          <div className="mb-10">
-            <h3 className="text-xl font-semibold text-gray-700 mb-4">Featured</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredProjects.map((project, index) => (
-                <ProjectCard key={`featured-${index}`} project={project} index={index} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {username && (
-          <div>
-            <h3 className="text-xl font-semibold text-gray-700 mb-4 flex items-center gap-2">
-              More from GitHub
-              {loading && <Loader2 className="animate-spin" size={20} />}
-            </h3>
-            {loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3].map((i) => (
-                  <div
-                    key={i}
-                    className="h-48 rounded-xl bg-gray-100 animate-pulse"
-                  />
-                ))}
-              </div>
-            ) : hasGitHub ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {githubProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.github || index}
-                    project={project}
-                    index={index}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p className="text-gray-500">No public repositories found.</p>
-            )}
-          </div>
-        )}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProjects.map((project, index) => (
+            <ProjectCard key={project.github || project.title} project={project} index={index} />
+          ))}
+        </div>
       </div>
     </section>
   );
