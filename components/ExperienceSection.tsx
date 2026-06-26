@@ -19,10 +19,10 @@ function ExperienceCard({ exp, index }: { exp: Experience; index: number }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-600"
+      className="bg-slate-800 p-6 rounded-lg border border-slate-700/50 border-l-4 border-l-blue-500"
     >
       <div className="flex gap-4 mb-3">
-        <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center overflow-hidden">
+        <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-slate-700 flex items-center justify-center overflow-hidden">
           {showLogo ? (
             <Image
               src={logoUrl}
@@ -40,16 +40,16 @@ function ExperienceCard({ exp, index }: { exp: Experience; index: number }) {
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1">
-            <h4 className="text-xl font-semibold text-gray-800">{exp.role}</h4>
-            <span className="text-sm text-gray-500">{exp.duration}</span>
+            <h4 className="text-xl font-semibold text-slate-100">{exp.role}</h4>
+            <span className="text-sm text-slate-400">{exp.duration}</span>
           </div>
-          <p className="text-blue-600 font-medium">{exp.company}</p>
+          <p className="text-blue-400 font-medium">{exp.company}</p>
         </div>
       </div>
       <ul className="space-y-2">
         {exp.highlights.map((highlight, hIndex) => (
-          <li key={hIndex} className="text-gray-700 flex items-start gap-2">
-            <span className="text-blue-600 mt-1">•</span>
+          <li key={hIndex} className="text-slate-300 flex items-start gap-2">
+            <span className="text-blue-400 mt-1">•</span>
             <span>{highlight}</span>
           </li>
         ))}
@@ -69,10 +69,10 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-600"
+      className="bg-slate-800 p-6 rounded-lg border border-slate-700/50 border-l-4 border-l-purple-500"
     >
       <div className="flex gap-4 mb-3">
-        <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center overflow-hidden">
+        <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-slate-700 flex items-center justify-center overflow-hidden">
           {showLogo ? (
             <Image
               src={logoUrl}
@@ -90,20 +90,20 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1">
-            <h4 className="text-xl font-semibold text-gray-800">{edu.degree}</h4>
-            <span className="text-sm text-gray-500">{edu.year}</span>
+            <h4 className="text-xl font-semibold text-slate-100">{edu.degree}</h4>
+            <span className="text-sm text-slate-400">{edu.year}</span>
           </div>
-          <p className="text-purple-600 font-medium">{edu.institution}</p>
+          <p className="text-purple-400 font-medium">{edu.institution}</p>
         </div>
       </div>
       {edu.coursework && edu.coursework.length > 0 && (
         <div className="mt-3">
-          <p className="text-sm font-medium text-gray-600 mb-2">Relevant Coursework:</p>
+          <p className="text-sm font-medium text-slate-400 mb-2">Relevant Coursework:</p>
           <div className="flex flex-wrap gap-2">
             {edu.coursework.map((course, cIndex) => (
               <span
                 key={cIndex}
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm"
+                className="px-3 py-1 bg-slate-700 text-slate-300 rounded-full text-sm"
               >
                 {course}
               </span>
@@ -118,7 +118,7 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
 export default function ExperienceSection() {
   const { portfolio } = usePortfolio();
   return (
-    <section id="resume" className="section-brighten py-20 px-4 bg-slate-50/90 text-gray-900 backdrop-blur-sm">
+    <section id="resume" className="section-brighten py-20 px-4 bg-black/65 text-slate-100 backdrop-blur-md">
       <div className="max-w-4xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

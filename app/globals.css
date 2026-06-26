@@ -34,17 +34,15 @@ body {
   }
 }
 
-/* Content area: professional background from About to Footer */
+/* Content area — semi-transparent so Prism background glows through */
 .content-area {
-  background: linear-gradient(
-    180deg,
-    #f8fafc 0%,
-    #f1f5f9 25%,
-    #eef2ff 50%,
-    #f1f5f9 75%,
-    #f8fafc 100%
-  );
+  background: transparent;
   position: relative;
+}
+
+.content-area > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Section headings – recruiter-ready style */
@@ -52,7 +50,7 @@ body {
   font-size: clamp(1.75rem, 4vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #1e293b;
+  color: #f1f5f9;
   text-align: center;
   margin-bottom: 2.5rem;
   position: relative;
@@ -76,18 +74,8 @@ body {
 .section-brighten:hover,
 .section-brighten:focus-within,
 .section-brighten:active {
-  box-shadow: 0 0 60px rgba(255, 255, 255, 0.25), 0 0 100px rgba(147, 197, 253, 0.15);
-  filter: brightness(1.03);
-}
-.section-brighten.bg-white:hover,
-.section-brighten.bg-white:focus-within,
-.section-brighten.bg-white:active {
-  background-color: #fafbff;
-}
-.section-brighten.bg-gray-50:hover,
-.section-brighten.bg-gray-50:focus-within,
-.section-brighten.bg-gray-50:active {
-  background-color: #f8fafc;
+  box-shadow: 0 0 60px rgba(59, 130, 246, 0.08), 0 0 100px rgba(139, 92, 246, 0.05);
+  filter: brightness(1.06);
 }
 
 /* Skills marquee – moving row, pauses when section is touched */
@@ -140,16 +128,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #1e293b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #475569;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #64748b;
 }
 
 /* Moving blob animation - blue shades */

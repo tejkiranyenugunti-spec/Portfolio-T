@@ -10,7 +10,7 @@ export default function PublicationsSection() {
   if (!portfolio.publications?.length) return null;
 
   return (
-    <section id="publications" className="section-brighten py-20 px-4 bg-slate-50/90 text-gray-900 backdrop-blur-sm">
+    <section id="publications" className="section-brighten py-20 px-4 bg-black/60 text-slate-100 backdrop-blur-md">
       <div className="max-w-4xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -29,21 +29,21 @@ export default function PublicationsSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white p-6 rounded-lg shadow-md border-l-4 border-emerald-600"
+              className="bg-slate-800 p-6 rounded-lg border border-slate-700/50 border-l-4 border-l-emerald-500"
             >
               <div className="flex flex-col sm:flex-row sm:items-start gap-3">
-                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center">
-                  <BookOpen className="text-emerald-600" size={20} />
+                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-900/40 flex items-center justify-center">
+                  <BookOpen className="text-emerald-400" size={20} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-1">
+                  <h3 className="text-lg font-semibold text-slate-100 mb-1">
                     {pub.title}
                   </h3>
                   {pub.year && (
-                    <p className="text-sm text-gray-500 mb-2">{pub.year}</p>
+                    <p className="text-sm text-slate-400 mb-2">{pub.year}</p>
                   )}
                   {pub.summary && (
-                    <p className="text-gray-600 text-sm mb-4">{pub.summary}</p>
+                    <p className="text-slate-300 text-sm mb-4">{pub.summary}</p>
                   )}
                   <a
                     href={pub.url}

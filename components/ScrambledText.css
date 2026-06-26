@@ -1,0 +1,13 @@
+.scramble-block {
+  display: inline;
+}
+
+.scramble-block p {
+  margin: 0;
+  padding: 0;
+}
+
+.char {
+  will-change: transform;
+  display: inline-block;
+}

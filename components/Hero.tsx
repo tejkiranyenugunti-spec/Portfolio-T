@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { usePortfolio } from '@/contexts/PortfolioContext';
 import { motion } from 'framer-motion';
 import ChatWidget from './ChatWidget';
+import ScrambledText from './ScrambledText';
 
 export default function Hero() {
   const { portfolio } = usePortfolio();
@@ -30,7 +31,7 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Name and Title */}
+        {/* Name */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -40,14 +41,23 @@ export default function Hero() {
           Hey, I&apos;m {portfolio.personal.name} 👋
         </motion.h1>
 
-        <motion.p
+        {/* Title — ScrambledText */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-base md:text-lg text-gray-300 mb-8"
+          className="mb-8"
         >
-          {portfolio.personal.title}
-        </motion.p>
+          <ScrambledText
+            radius={150}
+            duration={1.2}
+            speed={0.5}
+            scrambleChars=".:"
+            style={{ fontSize: '1.125rem', color: '#d1d5db', textAlign: 'center' }}
+          >
+            {portfolio.personal.title}
+          </ScrambledText>
+        </motion.div>
 
         {/* Chat */}
         <motion.div
