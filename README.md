@@ -2,7 +2,7 @@
 
 A modern portfolio website built with Next.js 14 and TypeScript. Showcase your experience, projects, skills, publications, and contact info with a clean, recruiter-friendly design.
 
-## 🚀 Features
+##  Features
 
 - **Modern Design**: Clean layout with smooth animations (Framer Motion) and professional section headings
 - **Sections**: About, Experience & Education, Publications, Projects, Skills, Contact
@@ -12,7 +12,7 @@ A modern portfolio website built with Next.js 14 and TypeScript. Showcase your e
 - **SEO**: Metadata and Open Graph tags
 - **Deployment**: Ready for Vercel
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework**: Next.js 14 (App Router)
 - **Language**: TypeScript
@@ -21,7 +21,7 @@ A modern portfolio website built with Next.js 14 and TypeScript. Showcase your e
 - **Icons**: Lucide React
 - **Deployment**: Vercel
 
-## 📦 Installation
+## Installation
 
 1. **Clone the repository** (or navigate to the project directory)
 
@@ -38,7 +38,7 @@ A modern portfolio website built with Next.js 14 and TypeScript. Showcase your e
 4. **Customize your data**:
    - Edit `/lib/portfolio-data.ts` with your personal information, experience, projects, and skills
 
-## 🏃 Running Locally
+##  Running Locally
 
 ```bash
 npm run dev
@@ -67,7 +67,7 @@ All portfolio data is centralized in `/lib/portfolio-data.ts`. Update this singl
 - Tailwind config: `tailwind.config.ts`
 - Component-specific styles are inline using Tailwind classes
 
-## 🚢 Deployment
+##  Deployment
 
 ### Deploy to Vercel (Recommended)
 
@@ -120,11 +120,11 @@ ai-portfolio/
 └── ...config files
 ```
 
-## 🔑 Environment Variables
+## Environment Variables
 
 - Optional: `OPENAI_API_KEY` or Gemini keys if you add AI features later
 
-## 🎨 Design Features
+## Design Features
 
 - Clean white background with subtle gradient blobs
 - Centered avatar with soft green gradient glow
@@ -134,10 +134,9 @@ ai-portfolio/
 - Sticky header with backdrop blur on scroll
 
 ## 📄 License
+copyright (c) 2026 Tej Kiran Yenugunti. All Rights Reserved.
 
-This project is open source and available for personal use.
-
-## 🙏 Credits
+## Credits
 
 Built with:
 - [Next.js](https://nextjs.org/)
