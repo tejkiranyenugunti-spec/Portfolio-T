@@ -3,7 +3,7 @@
 import { usePortfolio } from '@/contexts/PortfolioContext';
 import type { Project } from '@/lib/portfolio-data';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, Code } from 'lucide-react';
+import { Github, Code } from 'lucide-react';
 import { getSkillIcon } from '@/lib/skill-icons';
 
 function ProjectCard({
@@ -50,17 +50,6 @@ function ProjectCard({
           >
             <Github size={16} />
             <span>Code</span>
-          </a>
-        )}
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-slate-400 hover:text-blue-400 transition-colors text-sm"
-          >
-            <ExternalLink size={16} />
-            <span>Demo</span>
           </a>
         )}
       </div>

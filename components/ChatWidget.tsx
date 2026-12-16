@@ -10,7 +10,7 @@ const SUGGESTIONS = [
   'What are your strongest skills?',
   'Tell me about your work experience',
   'What projects have you built?',
-  'Are you open to internships?',
+  'Are you open to full-time roles?',
 ];
 
 export default function ChatWidget() {

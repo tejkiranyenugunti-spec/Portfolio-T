@@ -67,7 +67,7 @@ export const portfolioData: PortfolioData = {
     name: "Tej",
     title: "Master's student at San Jose State University",
     tagline: "AI Portfolio",
-    status: "Open to Internships",
+    status: "Open to Full-Time",
     avatar: "/avatar.png",
     resume: "/resume.pdf",
   },
@@ -77,12 +77,12 @@ export const portfolioData: PortfolioData = {
     leetcode: "https://leetcode.com/YOUR_LEETCODE",
   },
   about: {
-    bio: "I'm currently pursuing my Master's in Software Engineering at San José State University, with 2+ years of professional experience building scalable backend systems, APIs, and databases, and collaborating with cross-functional teams to deliver reliable, production-grade software.\n\nDuring my undergraduate studies, I built a foundation in applied AI and deep learning, including publishing a research paper titled \"Stratification of Garbage Using Deep Learning,\" where I worked on data preprocessing, model development, and performance evaluation.\n\nIn my graduate coursework and personal projects, I'm focused on distributed systems and AI agent engineering: orchestrating autonomous task execution across worker nodes, building multi-agent LLM pipelines with LangGraph, and working with retrieval-augmented generation (RAG) to ground LLM responses in real data. My core stack is Python, Java, Go, FastAPI, React, and AWS/Azure. I'm seeking Software Engineer Intern opportunities for Summer 2026 across backend systems, distributed systems, and AI infrastructure teams.",
+    bio: "I'm currently pursuing my Master's in Software Engineering at San José State University, with 2+ years of professional experience building scalable backend systems, APIs, and databases, and collaborating with cross-functional teams to deliver reliable, production-grade software.\n\nDuring my undergraduate studies, I built a foundation in applied AI and deep learning, including publishing a research paper titled \"Stratification of Garbage Using Deep Learning,\" where I worked on data preprocessing, model development, and performance evaluation.\n\nIn my graduate coursework and personal projects, I'm focused on distributed systems and AI agent engineering: orchestrating autonomous task execution across worker nodes, building multi-agent LLM pipelines with LangGraph, and working with retrieval-augmented generation (RAG) to ground LLM responses in real data. My core stack is Python, Java, Go, FastAPI, React, and AWS/Azure. I'm seeking full-time Software Engineer roles across backend systems, distributed systems, and AI infrastructure teams.",
     highlights: [
       "Master's in Software Engineering at San José State University with 2+ years of professional experience",
       "Research: published paper on \"Stratification of Garbage Using Deep Learning\" (data preprocessing, model development, performance evaluation)",
       "Graduate focus: distributed systems, AI agent orchestration, and RAG pipelines with Python, Java, Go, FastAPI, React, AWS/Azure",
-      "Seeking Software Engineer Intern opportunities for Summer 2026 (backend systems, distributed systems, AI infrastructure)",
+      "Seeking full-time Software Engineer roles (backend systems, distributed systems, AI infrastructure)",
     ],
   },
   experience: [

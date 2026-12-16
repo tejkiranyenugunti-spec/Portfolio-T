@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Tej - AI Portfolio | Software Engineering Student',
-  description: 'Master\'s student at San Jose State University. Full-stack developer with expertise in Python, React, FastAPI, and cloud platforms. Open to internships.',
+  description: 'Master\'s student at San Jose State University. Full-stack developer with expertise in Python, React, FastAPI, and cloud platforms. Open to full-time roles.',
   keywords: ['Software Engineering', 'Full Stack Developer', 'AI/ML', 'San Jose State University', 'Portfolio'],
   authors: [{ name: 'Tej' }],
   openGraph: {
